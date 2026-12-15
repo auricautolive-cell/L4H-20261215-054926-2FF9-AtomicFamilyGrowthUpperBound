@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Lemma A.1. For every fixed 0 <β <1/2,\ntd(k) ≤kdkexp (1−log((d+ 1)!) + ηd(β) + o(1))k .",
+      "id": "atomicgrowth",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∀ b : ℝ, 0 < b → b < 1/2 →\n    ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ k ≥ N,\n      (totalCount d k : ℝ) ≤ (k : ℝ)^(d*k) *\n        Real.exp ((1 - Real.log (Nat.factorial (d+1)) + etaBound d b + ε)*k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-8aba9b912c06ccc0f34a79f7685a10865928366e",
+  "reading": {
+    "en": {
+      "contribution": "This gives an upper bound on the exponential rate after removing the leading power.",
+      "credit": "Dubin and Peled prove Lemma A.1 in the appendix.",
+      "motivation": "Counting unrestricted families controls the smaller block in a recursive decomposition.",
+      "statement": "As $k\\to\\infty$, $t_d(k)\\le k^{dk}\\exp((1-\\log((d+1)!)+\\eta+o(1))k)$.",
+      "title": "Growth bound for atomic families"
+    },
+    "zh": {
+      "contribution": "给出除去主幂次后指数增长率的上界。",
+      "credit": "Dubin 和 Peled 在附录证明引理 A.1。",
+      "motivation": "对所有原子族计数可以估计递归分解中较小部分的选择数。",
+      "statement": "当 $k\\to\\infty$ 时，$t_d(k)\\le k^{dk}\\exp((1-\\log((d+1)!)+\\eta+o(1))k)$。",
+      "title": "原子族数量的增长上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-054926-2FF9-AtomicFamilyGrowthUpperBound",
+  "review_scope": {
+    "boundary_cases": "Both endpoints lie strictly between zero and one.",
+    "correspondence": {
+      "conclusion": "As $k\\to\\infty$, $t_d(k)\\le k^{dk}\\exp((1-\\log((d+1)!)+\\eta+o(1))k)$.",
+      "correspondence": "An arbitrary positive error in the exponential rate expresses the upper bound with vanishing error.",
+      "definitions": "Fix $d\\ge2$. On $d+1$ vertices the only atomic family consists of the full set. On larger sets it is a union of two atomic families on proper subsets covering the set and intersecting in $d$ vertices. On $[k]$ let $t_d(k)$ count atomic families and $a_d(k)$ those with each vertex in at least two members. For $0<\\beta<1/2$ put $h(u)=(d-1)\\frac{u}{1-u}\\log u-2\\log(1-u)$, $\\eta=\\max\\{h(\\beta),h(2\\beta)\\}$.",
+      "hypotheses": "All parameters are fixed before the order threshold.",
+      "reviewer": "site-review-_m6bMSgi_htGXwxY0sUD-ZqmMjDcYjXxpOEHrHjaOHw",
+      "scope": "p. 20, Lemma A.1",
+      "source_statement": "Lemma A.1. For every fixed 0 <β <1/2,\ntd(k) ≤kdkexp (1−log((d+ 1)!) + ηd(β) + o(1))k ."
+    },
+    "dependencies": "Finite families, factorial, real logarithm and exponential.",
+    "domains": "Labelled finite sets and real parameters.",
+    "nonvacuity": "The interval contains one quarter.",
+    "preparer": "site-publication-8aba9b912c06ccc0f34a79f7685a10865928366e",
+    "reviewer": "site-review-_m6bMSgi_htGXwxY0sUD-ZqmMjDcYjXxpOEHrHjaOHw",
+    "source_sha256": "ada0053f2896fbcaa6fec97033b84d1a5f9c28692c329ecf145acdac59052528",
+    "target_digest": "40458df0dd2263672bf54f53b6d901b6bf143b0a13d64ff809cf568e58cb4525"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oren Dubin",
+      "Yuval Peled"
+    ],
+    "locator": "p. 20, Lemma A.1",
+    "path": "README.md",
+    "prior_credit": "Dubin and Peled prove Lemma A.1 in the appendix.",
+    "revision": "8aba9b912c06ccc0f34a79f7685a10865928366e",
+    "sha256": "ada0053f2896fbcaa6fec97033b84d1a5f9c28692c329ecf145acdac59052528"
+  },
+  "source_digest": "ada0053f2896fbcaa6fec97033b84d1a5f9c28692c329ecf145acdac59052528",
+  "sources": {
+    "README.md": {
+      "sha256": "ada0053f2896fbcaa6fec97033b84d1a5f9c28692c329ecf145acdac59052528"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\nvariable {α : Type} [DecidableEq α]\n\ninductive DubinPeled.Atomic (d : ℕ) : Finset α → Finset (Finset α) → Prop where\n  | leaf (V : Finset α) (size : V.card = d + 1) : DubinPeled.Atomic d V {V}\n  | split {U V : Finset α} {F H : Finset (Finset α)}\n      (left : DubinPeled.Atomic d U F) (right : DubinPeled.Atomic d V H)\n      (overlap : (U ∩ V).card = d) : DubinPeled.Atomic d (U ∪ V) (F ∪ H)\n\n\nnoncomputable def totalCount (d k : ℕ) : ℕ :=\n  ({F : Finset (Finset (Fin k)) | DubinPeled.Atomic d Finset.univ F} : Set _).ncard\n\nnoncomputable def correction (d : ℕ) (u : ℝ) : ℝ :=\n  ((d : ℝ)-1)*u/(1-u)*Real.log u - 2*Real.log (1-u)\n\nnoncomputable def etaBound (d : ℕ) (b : ℝ) : ℝ :=\n  max (correction d b) (correction d (2*b))\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∀ b : ℝ, 0 < b → b < 1/2 →\n    ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ k ≥ N,\n      (totalCount d k : ℝ) ≤ (k : ℝ)^(d*k) *\n        Real.exp ((1 - Real.log (Nat.factorial (d+1)) + etaBound d b + ε)*k)",
+    "state": "preparing",
+    "target_digest": "40458df0dd2263672bf54f53b6d901b6bf143b0a13d64ff809cf568e58cb4525"
+  },
+  "target_id": "proposition"
+}

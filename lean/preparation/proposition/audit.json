@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoints beta and twice beta are included in the summation while staying away from zero and one.",
+      "clause": "atomicgrowth",
+      "conclusion": "The exponential upper bound with any fixed positive slack represents the stated rate plus a term tending to zero.",
+      "definitions": "The count is over atomic families on the given labels and the correction eta is the maximum of the two displayed endpoint values.",
+      "dependencies": "The induction in Appendix A applies the finite count in equation three and a strict exponential margin.",
+      "hypotheses": "Positive beta and twice beta below one keep the logarithms within their intended domain.",
+      "nonvacuity": "A chain of simplex unions sharing a d-set supplies nonempty atomic families for all orders above the simplex.",
+      "quantifiers": "Every fixed dimension and beta in the open half interval are covered with one eventual threshold per positive exponent slack.",
+      "scope_and_credit": "Dubin and Peled derive the atomic counting upper bound in Lemma A.1 on page twenty.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ad391ac0b66ac232dd43a4a3d010efe52a1c4d3d7bf75db9b00528d626daac76",
+  "repository": "lean4human/L4H-20261215-054926-2FF9-AtomicFamilyGrowthUpperBound",
+  "reviewer_operation": "site-review-_m6bMSgi_htGXwxY0sUD-ZqmMjDcYjXxpOEHrHjaOHw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Every fixed dimension and beta in the open half interval are covered with one eventual threshold per positive exponent slack. The exponential upper bound with any fixed positive slack represents the stated rate plus a term tending to zero. The induction in Appendix A applies the finite count in equation three and a strict exponential margin. Dubin and Peled derive the atomic counting upper bound in Lemma A.1 on page twenty.",
+  "source_digest": "ada0053f2896fbcaa6fec97033b84d1a5f9c28692c329ecf145acdac59052528",
+  "target_id": "proposition"
+}
