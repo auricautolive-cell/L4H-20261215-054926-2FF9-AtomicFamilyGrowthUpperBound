@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-054926-2FF9-AtomicFamilyGrowthUpperBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "40458df0dd2263672bf54f53b6d901b6bf143b0a13d64ff809cf568e58cb4525",
+      "source": {
+        "revision": "8aba9b912c06ccc0f34a79f7685a10865928366e",
+        "path": "README.md",
+        "sha256": "ada0053f2896fbcaa6fec97033b84d1a5f9c28692c329ecf145acdac59052528",
+        "authors": [
+          "Oren Dubin",
+          "Yuval Peled"
+        ],
+        "locator": "p. 20, Lemma A.1",
+        "prior_credit": "Dubin and Peled prove Lemma A.1 in the appendix."
+      },
+      "reading": {
+        "en": {
+          "statement": "As $k\\to\\infty$, $t_d(k)\\le k^{dk}\\exp((1-\\log((d+1)!)+\\eta+o(1))k)$.",
+          "title": "Growth bound for atomic families",
+          "value": "Counting unrestricted families controls the smaller block in a recursive decomposition."
+        },
+        "zh": {
+          "statement": "当 $k\\to\\infty$ 时，$t_d(k)\\le k^{dk}\\exp((1-\\log((d+1)!)+\\eta+o(1))k)$。",
+          "title": "原子族数量的增长上界",
+          "value": "对所有原子族计数可以估计递归分解中较小部分的选择数。"
+        }
+      }
+    }
+  }
 }
